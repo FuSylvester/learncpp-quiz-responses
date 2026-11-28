@@ -1,27 +1,36 @@
-<<<<<<< HEAD
 #include <iostream>
 
-template <typename T, typename Y>
-auto sub(T x, Y y)
+// Provide the definition for IntPair and the member functions here
+
+struct IntPair
 {
-	return (x - y);
-}
+	int point1{};
+	int point2{};
+
+	void print()
+	{
+		std::cout << "Pair( " << point1 << ", " << point2 << ")" << std::endl;
+	}
+
+	bool isEqual(const IntPair& pair)
+	{
+		return point1 == pair.point1 && point2 == pair.point2? true : false;
+	}
+};
 
 int main()
 {
-	std::cout << sub(3, 2) << '\n';
-	std::cout << sub(3.5, 2) << '\n';
-	std::cout << sub(4, 1.5) << '\n';
+	IntPair p1{ 1, 2 };
+	IntPair p2{ 3, 4 };
+
+	std::cout << "p1: ";
+	p1.print();
+
+	std::cout << "p2: ";
+	p2.print();
+
+	std::cout << "p1 and p1 " << (p1.isEqual(p1) ? "are equal\n" : "are not equal\n");
+	std::cout << "p1 and p2 " << (p1.isEqual(p2) ? "are equal\n" : "are not equal\n");
 
 	return 0;
-=======
-#include <string>
-#include <iostream>
-
-int main()
-{
-	std::string s3{ 10,'b'};
-
-	std::cout << s3 << std::endl;
->>>>>>> 0fd5e33c7e7a895856fca860ff4c8827421a1fc9
 }

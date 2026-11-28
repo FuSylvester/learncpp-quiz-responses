@@ -1,51 +1,52 @@
 /*
-For each subitem, answer whether the action described will result in behavior that is: predictable, undefined, or possibly undefined. If the answer is “possibly undefined”, clarify when.
+What is the output of this program?
 
-Assume that any objects mentioned are of a type that the pointer can point to.
+#include <iostream>
 
-2a) Assigning the address of an object to a non-const pointer
+int main()
+{
+	int x{ 4 };
+	int y{ 6 };
 
-2b) Assigning nullptr to a pointer
+	int& ref{ x };
+	++ref;
+	ref = y;
+	++ref;
 
-2c) Dereferencing a pointer to a valid object
+	std::cout << x << ' ' << y;
 
-2d) Dereferencing a dangling pointer
-
-2e) Dereferencing a null pointer
-
-2f) Dereferencing a non-null pointer
-
+	return 0;
+}
 */
 
 /*
 My Solution:
-2a) predictable
 
-2b) predictable
-
-2c) predictable
-
-2d) undefined behaviour
-
-2e) undefined beheaviour
-
-2f) possibly undefined, if the pointer is dangling
+4 7
 
 */
 
 /*
-Answers:
+Answer:
 
-2a) Correct
+That is wrong since references cannot be reseated.
+Hence, it should print 7 6
 
-2b) Correct
+Comments:
+#include <iostream>
 
-2c) Correct
+int main()
+{
+	int x{ 4 };
+	int y{ 6 };
 
-2d) Correct
+	int& ref{ x }; // ref is now an alias for `x`
+	++ref;   // x is now 5
+	ref = y; // x is now 6
+	++ref;   // x is now 7
 
-2e) Correct
+	std::cout << x << ' ' << y; // prints 7 6
 
-2f) Correct
-
+	return 0;
+}
 */

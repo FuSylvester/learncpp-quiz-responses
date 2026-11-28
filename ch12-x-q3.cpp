@@ -1,10 +1,13 @@
 /*
-Why should we set pointers that aren’t pointing to a valid object to ‘nullptr’?
+Name two reasons why we prefer to pass arguments by const reference instead of by non-const reference whenever possible.
 */
 
 /*
 My Solution:
-To avoid causing undefined behaviour when the pointer not pointing to a valid object 
-is intentionally or unintentionally called
 
+Reason 1: it can handle a wider variety of cases (i.e. const, non-const)
+
+Reason 2:
 */
+
+

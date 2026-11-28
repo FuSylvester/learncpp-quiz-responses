@@ -1,18 +1,51 @@
 /*
-Question #1
+For each of the following expressions on the right side of operator <<, indicate whether the expression is an lvalue or rvalue:
 
-1a) Can we determine whether a pointer is a null pointer or not? If so, how?
+a)
 
-1b) Can we determine whether a non-null pointer is valid or dangling? If so, how?
+std::cout << 5;
+
+b)
+
+int x { 5 };
+std::cout << x;
+
+c)
+
+int x { 5 };
+std::cout << x + 1;
+
+d)
+
+int foo() { return 5; }
+std::cout << foo();
+
+e)
+
+int& max(int &x, int &y) { return x > y ? x : y; }
+int x { 5 };
+int y { 6 };
+std::cout << max(x, y);
+*/
+
+/*
+My Solution:
+
+1a) rvalue
+1b) lvalue
+1c) rvalue
+1d) lvalue
+1e) lvalue
 
 */
 
 /*
-My solution
-1a) Using a conditional to ensure a pointer is non-null before trying to dereference it.
-A pointer will convert to Boolean flase if it is a null pointer; true if not.
+Answers:
 
-1b) No easy way. We can best determine whether a pointer is valid or a null pointer;
-not whether a non-null pointer is valid or dangling.
+1a) correct
+1b) correct
+1c) correct
+1d) rvalue - the return value of a function (when returned by value) is an rvalue
+1e) correct
 
 */
